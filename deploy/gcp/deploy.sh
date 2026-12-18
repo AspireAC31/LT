@@ -89,9 +89,11 @@ gcloud run deploy frontend --image "$REGISTRY/frontend:$TAG" "${COMMON[@]}" \
   --set-env-vars "ENDORSE_API_URL=${ENDORSE_URL},ROUTES_API_URL=${ROUTES_URL}"
 FRONT_URL="$(gcloud run services describe frontend --region "$REGION" --format 'value(status.url)')"
 
-# CORS restringido al dominio real del frontend
-gcloud run services update endorse-api --region "$REGION" --update-env-vars "CORS_ORIGINS=${FRONT_URL}" --quiet
-gcloud run services update routes-api --region "$REGION" --update-env-vars "CORS_ORIGINS=${FRONT_URL}" --quiet
+# CORS restringido al dominio real del frontend. Cloud Run publica cada servicio en
+# dos URLs (la clásica con hash y la determinista con el número de proyecto): se permiten ambas.
+FRONT_ORIGINS="${FRONT_URL},https://frontend-${PROJECT_NUMBER}.${REGION}.run.app"
+gcloud run services update endorse-api --region "$REGION" --update-env-vars "^##^CORS_ORIGINS=${FRONT_ORIGINS}" --quiet
+gcloud run services update routes-api --region "$REGION" --update-env-vars "^##^CORS_ORIGINS=${FRONT_ORIGINS}" --quiet
 
 cat <<EOF
 

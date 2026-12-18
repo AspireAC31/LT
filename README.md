@@ -6,10 +6,20 @@ Monorepo con la solución de los tres ejercicios:
 |---|---|---|---|
 | 1 | Servicio traductor de endosos | [`endorse-translator-api/`](endorse-translator-api) | Node 22 · Hapi 21 · TypeScript · TypeORM · PostgreSQL |
 | 2 | Servicio de rutas óptimas (grúas) | [`optimal-routes-api/`](optimal-routes-api) | Go 1.24 · `net/http` · Dijkstra multi-origen |
-| 1-2 | Frontend común | [`frontend/`](frontend) | Vue 3 · Vite · TypeScript |
+| 1-2 | Frontend común | [`frontend/`](frontend) | React 19 · Vite · TypeScript · React Router |
 | 3 | Arquitectura TO-BE préstamos | [`architecture/`](architecture) | draw.io + documento de decisiones |
 
 Transversal: Dockerfiles por servicio, [`docker-compose.yml`](docker-compose.yml), despliegue en **GCP Cloud Run** ([`deploy/gcp/deploy.sh`](deploy/gcp/deploy.sh)), CI en GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) y **JWT compartido** entre ambos APIs.
+
+## Demo en línea (GCP Cloud Run)
+
+| Servicio | URL |
+|---|---|
+| Frontend | https://frontend-nt2yihtsoa-uc.a.run.app |
+| API endosos | https://endorse-api-nt2yihtsoa-uc.a.run.app · Swagger: https://endorse-api-nt2yihtsoa-uc.a.run.app/docs |
+| API rutas | https://routes-api-nt2yihtsoa-uc.a.run.app (`GET /health`, `POST /api/v1/routes/optimal`) |
+
+Los servicios escalan a cero, así que la primera solicitud puede tardar unos segundos. Las credenciales del cliente (`clientId` / `clientSecret`) se entregan por separado: en la nube el secreto vive en Secret Manager y no se publica en el repositorio.
 
 ---
 
@@ -43,7 +53,7 @@ cd frontend && npm install && npm run dev                      # :5173
 ### Pruebas
 
 ```bash
-cd endorse-translator-api && npm test          # 69 tests (unitarios + integración Hapi + BD)
+cd endorse-translator-api && npm test          # 70 tests (unitarios + integración Hapi + BD)
 cd optimal-routes-api && go test -cover ./...  # Dijkstra 100 % de cobertura
 cd frontend && npm test                        # lógica + componentes (Vitest + Testing Library)
 ```
@@ -282,7 +292,7 @@ internal/config/       configuración por variables de entorno
 
 ---
 
-## Frontend (Vue 3)
+## Frontend (React 19)
 
 - **Login** (client credentials): el token se guarda en `sessionStorage` y la sesión se cierra automáticamente ante un 401.
 - **Traductor de endosos**:
