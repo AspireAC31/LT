@@ -1,0 +1,5 @@
+# Archivos que no se suben a Cloud Build (mismo criterio que .dockerignore)
+.gcloudignore
+bin
+*.test
+*.out
