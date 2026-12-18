@@ -1,0 +1,19 @@
+{
+  "Miraflores": { "San Isidro": 7, "Barranco": 3, "Surquillo": 2.5 },
+  "San Isidro": { "Miraflores": 7, "Lince": 4, "San Borja": 5, "Magdalena del Mar": 4.5, "Jesús María": 4 },
+  "Barranco": { "Miraflores": 3, "Surco": 5, "Chorrillos": 2.5 },
+  "Lince": { "San Isidro": 4, "Surco": 6, "Jesús María": 2, "La Victoria": 3 },
+  "Surco": { "Barranco": 5, "Lince": 6, "Ate": 10, "San Borja": 4, "La Molina": 7, "Chorrillos": 6, "Surquillo": 3.5 },
+  "Ate": { "Surco": 10, "La Molina": 6, "Santa Anita": 4 },
+  "Surquillo": { "Miraflores": 2.5, "Surco": 3.5, "San Borja": 3 },
+  "San Borja": { "San Isidro": 5, "Surco": 4, "Surquillo": 3, "La Victoria": 4.5, "La Molina": 8 },
+  "La Molina": { "Surco": 7, "Ate": 6, "San Borja": 8 },
+  "Chorrillos": { "Barranco": 2.5, "Surco": 6 },
+  "Jesús María": { "San Isidro": 4, "Lince": 2, "Pueblo Libre": 3, "Lima Cercado": 4 },
+  "Magdalena del Mar": { "San Isidro": 4.5, "San Miguel": 3, "Pueblo Libre": 2.5 },
+  "San Miguel": { "Magdalena del Mar": 3, "Pueblo Libre": 3 },
+  "Pueblo Libre": { "Jesús María": 3, "Magdalena del Mar": 2.5, "San Miguel": 3, "Lima Cercado": 5 },
+  "Lima Cercado": { "Jesús María": 4, "Pueblo Libre": 5, "La Victoria": 3.5 },
+  "La Victoria": { "Lince": 3, "San Borja": 4.5, "Lima Cercado": 3.5, "Santa Anita": 7 },
+  "Santa Anita": { "Ate": 4, "La Victoria": 7 }
+}

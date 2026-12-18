@@ -1,0 +1,57 @@
+# Levanta todo el reto en local: Postgres + API endosos (Node/Hapi) + API rutas (Go) + frontend (React/nginx)
+#   docker compose up --build
+#   Frontend: http://localhost:8080   ·  Swagger endosos: http://localhost:3000/docs
+x-jwt: &jwt
+  JWT_SECRET: ${JWT_SECRET:-local-compose-secret-change-me-32chars!!}
+  JWT_ISSUER: interseguro-evolution-auth
+  JWT_AUDIENCE: interseguro-evolution-apis
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: endorse
+      POSTGRES_USER: endorse
+      POSTGRES_PASSWORD: endorse
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U endorse -d endorse"]
+      interval: 5s
+      retries: 10
+
+  endorse-api:
+    build: ./endorse-translator-api
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      <<: *jwt
+      NODE_ENV: production
+      PORT: "8080"
+      DB_TYPE: postgres
+      DATABASE_URL: postgres://endorse:endorse@postgres:5432/endorse
+      CORS_ORIGINS: http://localhost:8080
+      AUTH_CLIENTS: '[{"clientId":"evolution-frontend","clientSecret":"evolution-frontend-secret","scopes":["endorse:translate","templates:read","templates:write","routes:compute"]}]'
+    ports: ["3000:8080"]
+
+  routes-api:
+    build: ./optimal-routes-api
+    environment:
+      <<: *jwt
+      APP_ENV: production
+      PORT: "8080"
+      CORS_ORIGINS: http://localhost:8080
+    ports: ["8090:8080"]
+
+  frontend:
+    build: ./frontend
+    depends_on: [endorse-api, routes-api]
+    environment:
+      PORT: "8080"
+      # URLs vistas desde el navegador del usuario
+      ENDORSE_API_URL: http://localhost:3000
+      ROUTES_API_URL: http://localhost:8090
+    ports: ["8080:8080"]
+
+volumes:
+  pgdata:
